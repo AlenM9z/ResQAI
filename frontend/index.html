@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ResQAI | Emergency Intelligence</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">R</span><span>ResQ<span class="brand-accent">AI</span><small>EMERGENCY INTELLIGENCE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#report"><span>＋</span> New report</a>
+      <a class="nav-item" href="#resources"><span>⌖</span> Emergency resources</a>
+      <a class="nav-item" href="#history"><span>◷</span> Report history</a>
+      <div class="sidebar-bottom">
+        <div class="safety-card"><div class="safety-icon">✦</div><b>People first.</b><p>ResQAI supports emergency decisions. It does not replace trained responders.</p></div>
+        <div class="system-status"><i></i> SYSTEM READY <span>PROTOTYPE</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">RESPONSE WORKSPACE / <span id="today"></span></div><h1>Emergency overview</h1></div>
+        <div class="top-actions"><span class="live-pill"><i></i> AI SYSTEM ONLINE</span><div class="avatar">RQ</div></div>
+      </header>
+
+      <section class="hero-strip">
+        <div><div class="hero-kicker">INTELLIGENCE THAT MOVES PEOPLE FORWARD</div><h2>Turn critical information<br>into <em>coordinated action.</em></h2><p>Understand the situation. Prioritize the response. Connect people to help.</p></div>
+        <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-core">✳</div><span class="orbit-tag tag-a">ANALYZE</span><span class="orbit-tag tag-b">CONNECT</span><span class="orbit-tag tag-c">RESPOND</span></div>
+      </section>
+
+      <section class="stat-grid" id="overview">
+        <article class="stat-card"><div class="stat-top"><span>REPORTS ANALYZED</span><b class="stat-icon blue">▤</b></div><strong id="stat-total">0</strong><small>In this session</small></article>
+        <article class="stat-card"><div class="stat-top"><span>CRITICAL CASES</span><b class="stat-icon red">!</b></div><strong id="stat-critical">0</strong><small>Require immediate attention</small></article>
+        <article class="stat-card"><div class="stat-top"><span>LANGUAGES</span><b class="stat-icon green">文</b></div><strong>02</strong><small>English + हिन्दी</small></article>
+        <article class="stat-card"><div class="stat-top"><span>RESOURCE DIRECTORY</span><b class="stat-icon amber">⌖</b></div><strong>112</strong><small>India emergency number</small></article>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="panel input-panel" id="report">
+          <div class="panel-heading"><div><div class="section-kicker">01 / INTAKE</div><h3>Report an emergency</h3><p>Share what happened in any format. Every detail helps.</p></div><span class="step-badge">SMART INPUT</span></div>
+          <form id="analyze-form">
+            <label class="field-label" for="description">WHAT IS HAPPENING?</label>
+            <textarea id="description" placeholder="Describe the situation... You can write in English or हिन्दी.&#10;&#10;Example: There is severe flooding near our neighbourhood and two families are trapped on the first floor." required></textarea>
+            <div class="input-meta"><span>⌁ AI understands English and Hindi</span><span id="char-count">0 / 3000</span></div>
+            <div class="field-row">
+              <div class="field-group"><label class="field-label" for="location">LOCATION (OPTIONAL)</label><input id="location" type="text" placeholder="e.g. Azara, Guwahati, Assam"></div>
+              <div class="field-group"><label class="field-label" for="language">REPORT LANGUAGE</label><select id="language"><option value="English">English</option><option value="Hindi">हिन्दी (Hindi)</option></select></div>
+            </div>
+            <label class="field-label">ATTACH EVIDENCE <span class="muted">(OPTIONAL)</span></label>
+            <label class="upload-box" for="evidence"><span class="upload-symbol">＋</span><span><b>Drop an image or audio recording here</b><small>Or browse files · JPG, PNG, WEBP, MP3, WAV, M4A · Max 10 MB</small></span><span class="browse-btn">Browse files</span></label>
+            <input id="evidence" type="file" accept="image/*,audio/*" hidden>
+            <div class="file-chip" id="file-chip" hidden></div>
+            <button class="analyze-btn" type="submit"><span>✳</span> Analyze emergency <b>→</b></button>
+            <div class="privacy-note">▣ Your report is processed for this prototype. Do not upload unnecessary personal or sensitive information.</div>
+          </form>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-heading"><div><div class="section-kicker">02 / INTELLIGENCE</div><h3>AI situation analysis</h3><p>Structured insights from unstructured information.</p></div><span class="ai-badge">GEMINI POWERED</span></div>
+          <div id="empty-state" class="empty-state"><div class="empty-visual"><span>✳</span><i></i><i></i><i></i></div><h4>Awaiting situation data</h4><p>Submit an emergency report to see the AI identify the incident, assess urgency and build an action plan.</p><div class="empty-bottom"><span>01&nbsp; IDENTIFY</span><span>02&nbsp; PRIORITIZE</span><span>03&nbsp; ACT</span></div></div>
+          <div id="loading-state" class="loading-state" hidden><div class="loader"></div><h4>Analyzing the situation</h4><p>Gemini is reviewing the information and preparing response guidance...</p></div>
+          <div id="analysis-result" hidden></div>
+        </div>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel" id="resources"><div class="panel-heading compact"><div><div class="section-kicker">03 / RESPONSE NETWORK</div><h3>Emergency resources · India</h3></div><span class="verified-tag">● OFFICIAL DIRECTORY</span></div>
+          <div class="resource-list">
+            <a class="resource-row" href="tel:112"><span class="resource-icon red-bg">✆</span><span><b>National Emergency Response</b><small>Police · Fire · Medical emergency</small></span><strong>112 <i>↗</i></strong></a>
+            <a class="resource-row" href="tel:108"><span class="resource-icon green-bg">✚</span><span><b>Ambulance (India)</b><small>Medical emergency assistance · availability varies by state</small></span><strong>108 <i>↗</i></strong></a>
+            <a class="resource-row" href="tel:1070"><span class="resource-icon amber-bg">⌁</span><span><b>State Disaster Control Room</b><small>Assam disaster management helpline</small></span><strong>1070 <i>↗</i></strong></a>
+            <a class="resource-row" href="tel:1077"><span class="resource-icon blue-bg">⌖</span><span><b>District Disaster Control Room</b><small>District-level disaster assistance</small></span><strong>1077 <i>↗</i></strong></a>
+          </div>
+          <p class="resource-disclaimer">Numbers are provided as a starting directory. Confirm local availability through official government sources. If life is in immediate danger in India, call 112.</p>
+        </div>
+        <div class="panel history-panel" id="history"><div class="panel-heading compact"><div><div class="section-kicker">04 / ACTIVITY</div><h3>Recent reports</h3></div><button class="text-btn" id="clear-history">Clear</button></div><div id="history-list" class="history-list"><div class="history-empty">Your analyzed reports will appear here.</div></div></div>
+      </section>
+      <footer><span>ResQAI <b>·</b> Competition prototype</span><span>Human-led response. AI-assisted coordination.</span></footer>
+    </main>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>
